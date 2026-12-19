@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio UGC par niche · Julien Vergniaud</title>
+  <meta name="description" content="Créateur UGC homme à Paris. 4 ans en agence côté TikTok Ads et Meta Ads, +60 marques. Script, tournage sous 48h et montage. Portfolio par niche.">
+  <meta name="theme-color" content="#07060B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Julien Vergniaud · Créateur UGC">
+  <meta property="og:description" content="Des vidéos UGC qui captivent. Et qui convertissent. Portfolio par niche : Lifestyle, Sport, Business, Études…">
+  <meta property="og:image" content="assets/posters/maaf.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="index.html">JULIEN VERGNIAUD<span>.</span></a>
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
+            <a href="index.html#agences">Agences</a>
+      <a href="index.html#avis">Avis</a>
+      <a class="btn btn--accent nav__cta" href="mailto:julienve.ugc@gmail.com">Envoyer un brief →</a>
+    </nav>
+    <a class="btn btn--accent btn--sm header__cta" href="mailto:julienve.ugc@gmail.com">Envoyer un brief →</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap page-hero__inner">
+      <a class="back" href="index.html">← Retour à l'accueil</a>
+      <h1>Le <span class="accent">portfolio</span></h1>
+      <p>Toutes mes vidéos UGC pour Meta et TikTok, classées par niche. Clique sur la niche de ton client : chaque vidéo montre sa niche, sa plateforme et son <b>hook</b>.</p>
+    </div>
+  </section>
+
+  <section class="wrap pf" data-portfolio data-use-hash>
+    <div class="niches">
+      <div class="step"><span>1</span>TRIER PAR NICHE</div>
+      <div class="ntiles" role="group" aria-label="Filtrer par niche" data-niche-tiles></div>
+    </div>
+    <div class="pf__head">
+      <div>
+        <h2 data-niche-title>Toutes les niches</h2>
+        <p data-niche-intro></p>
+      </div>
+      <div class="count-label" aria-live="polite" data-count-label></div>
+    </div>
+    <div class="vgrid" data-video-grid></div>
+    <div class="empty" data-empty hidden>
+      <div>
+        <div class="empty__t">Pas encore de vidéo publique dans cette niche.</div>
+        <div class="empty__s">J'ai d'autres exemples sous NDA : écris-moi, je t'envoie ceux qui collent à ton brief.</div>
+      </div>
+      <a class="btn btn--accent btn--sm" href="mailto:julienve.ugc@gmail.com">Demander des exemples</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="cta cta--sm" aria-label="Contact">
+      <div class="cta__l">
+        <div>Tu as vu ce qu'il te fallait ?</div>
+        <h2>So, let's work. 🚀</h2>
+      </div>
+      <div class="cta__r">
+        <a class="btn btn--light" href="mailto:julienve.ugc@gmail.com">julienve.ugc@gmail.com</a>
+        <a href="https://www.linkedin.com/in/julien-vergniaud-3b282b43b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span data-year>2026</span> Julien Vergniaud · Créateur UGC</span><span>Paris et périphérie</span>
+</footer>
+
+<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <button class="modal__backdrop" type="button" data-close tabindex="-1" aria-label="Fermer la vidéo"></button>
+  <button class="modal__x" type="button" data-close aria-label="Fermer la vidéo">✕</button>
+  <video controls playsinline preload="none"></video>
+  <div class="modal__side">
+    <div class="modal__kicker">VIDÉO UGC</div>
+    <div class="modal__title" id="modal-title" data-modal-title></div>
+    <p class="modal__hook" data-modal-hook></p>
+    <p class="modal__note">Son activé : écoute le hook et le rythme du montage.</p>
+    <div class="modal__btns">
+      <a class="btn btn--accent btn--sm" href="mailto:julienve.ugc@gmail.com">La même pour ma marque</a>
+      <button class="btn btn--ghost btn--sm modal__close" type="button" data-close>Fermer ✕</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/videos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
