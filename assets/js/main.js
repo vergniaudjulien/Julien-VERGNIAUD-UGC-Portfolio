@@ -19,8 +19,17 @@
 
   function countFor(label) {
     if (label === 'Toutes') return VIDEOS.length;
-    return VIDEOS.filter(function (v) { return v.niches.indexOf(label) !== -1; }).length;
+    return VIDEOS.filter(function (v) { return v.niche === label; }).length;
   }
+
+  /* Vidéos qui ne sont pas dans la grille (ex. présentation en 16:9) */
+  var EXTRA = {
+    presentation: { id: 'presentation', brand: 'Julien Vergniaud', angle: 'Présentation en 40 secondes', landscape: true }
+  };
+  function findVideo(id) {
+    return VIDEOS.filter(function (x) { return x.id === id; })[0] || EXTRA[id];
+  }
+  function hookText(v) { return v.hook ? '« ' + v.hook + ' »' : (v.angle || ''); }
 
   function plural(n) { return n + (n > 1 ? ' vidéos' : ' vidéo'); }
 
@@ -53,24 +62,18 @@
     video.muted = true;
     video.dataset.src = 'assets/videos/' + v.id + '.prev.mp4';
 
-    var tags = el('div', { class: 'vcard__platforms' }, v.platforms.map(function (p) {
-      return el('span', { class: 'tag tag--dark', text: p.toUpperCase() });
-    }));
-
-    var meta = [v.brand, v.format].concat(v.platforms.length ? [v.platforms.join(' & ')] : []).join(' · ');
-
     var card = el('button', {
       class: 'vcard', type: 'button',
-      'aria-label': 'Voir la vidéo ' + v.brand + ' avec le son : ' + v.hook
+      'aria-label': 'Voir la vidéo ' + v.brand + ' avec le son : ' + (v.hook || v.angle || '')
     }, [
       video,
       el('span', { class: 'vcard__play', 'aria-hidden': 'true' }),
-      el('span', { class: 'tag tag--accent vcard__niche', text: v.niches[0] }),
-      tags,
+      el('span', { class: 'vcard__brand', text: v.brand }),
+      v.stat ? el('span', { class: 'vcard__stat', text: v.stat }) : null,
       el('span', { class: 'vcard__info' }, [
-        el('span', { class: 'vcard__label', text: 'HOOK' }),
-        el('span', { class: 'vcard__hook', text: '« ' + v.hook + ' »' }),
-        el('span', { class: 'vcard__meta', text: meta })
+        el('span', { class: 'vcard__label', text: v.hook ? 'HOOK' : 'ANGLE' }),
+        el('span', { class: 'vcard__hook', text: hookText(v) }),
+        el('span', { class: 'vcard__meta', text: v.niche + ' · ' + v.format })
       ])
     ]);
     card.addEventListener('click', function () { openModal(v, card); });
@@ -78,47 +81,48 @@
     return card;
   }
 
-  /* ---------- Bloc portfolio (tuiles + grille), utilisé sur les deux pages ---------- */
+  /* ---------- Bloc portfolio (onglets + grille) ---------- */
   function setupPortfolio(root) {
-    var tilesBox = root.querySelector('[data-niche-tiles]');
+    var tabsBox = root.querySelector('[data-niche-tabs]');
     var grid = root.querySelector('[data-video-grid]');
     var countLabel = root.querySelector('[data-count-label]');
     var empty = root.querySelector('[data-empty]');
     var title = root.querySelector('[data-niche-title]');
     var intro = root.querySelector('[data-niche-intro]');
     var useHash = root.hasAttribute('data-use-hash');
+    var featured = root.hasAttribute('data-featured');
 
+    var list = featured ? VIDEOS.filter(function (v) { return v.top; }) : VIDEOS;
     var cards = {};
-    VIDEOS.forEach(function (v) {
+    list.forEach(function (v) {
       var c = videoCard(v);
       cards[v.id] = c;
       grid.appendChild(c);
     });
+    if (!tabsBox) return;
 
-    var tiles = NICHES.map(function (n) {
+    var tabs = NICHES.map(function (n) {
       var k = countFor(n.label);
-      var t = el('button', { class: 'ntile', type: 'button', 'aria-pressed': 'false' }, [
-        el('span', { class: 'ntile__check', 'aria-hidden': 'true', text: '✓' }),
-        el('span', { class: 'ntile__label', text: n.emoji + ' ' + n.label }),
-        el('span', { class: 'ntile__count', text: k === 0 ? 'Sur demande' : plural(k) })
+      var t = el('button', { class: 'tab', type: 'button', 'aria-pressed': 'false' }, [
+        document.createTextNode(n.label + ' '),
+        el('span', { class: 'tab__n', text: String(k) })
       ]);
-      if (n.poster) t.style.setProperty('--bg', 'url("' + new URL('assets/posters/' + n.poster + '.jpg', document.baseURI).href + '")');
       t.addEventListener('click', function () { select(n.label, true); });
-      tilesBox.appendChild(t);
+      tabsBox.appendChild(t);
       return t;
     });
 
     function select(label, fromClick) {
-      NICHES.forEach(function (n, i) { tiles[i].setAttribute('aria-pressed', String(n.label === label)); });
+      NICHES.forEach(function (n, i) { tabs[i].setAttribute('aria-pressed', String(n.label === label)); });
       var visible = 0;
-      VIDEOS.forEach(function (v) {
-        var show = label === 'Toutes' || v.niches.indexOf(label) !== -1;
+      list.forEach(function (v) {
+        var show = label === 'Toutes' || v.niche === label;
         cards[v.id].hidden = !show;
         if (show) visible++;
       });
-      if (countLabel) countLabel.textContent = label === 'Toutes' ? plural(visible) + ' · toutes niches' : plural(visible) + ' · ' + label;
+      if (countLabel) countLabel.textContent = plural(visible);
       if (empty) empty.hidden = visible !== 0;
-      if (title) title.textContent = label === 'Toutes' ? 'Toutes les niches' : label;
+      if (title) title.textContent = label === 'Toutes' ? 'Tous les secteurs' : label;
       if (intro) {
         var n = NICHES.filter(function (x) { return x.label === label; })[0];
         intro.textContent = n ? n.intro : '';
@@ -134,6 +138,17 @@
       if (NICHES.some(function (n) { return n.label === wanted; })) start = wanted;
     }
     select(start, false);
+  }
+
+  /* ---------- Liens vers les secteurs (accueil) ---------- */
+  function setupSectorLinks() {
+    document.querySelectorAll('[data-sector-links]').forEach(function (box) {
+      NICHES.forEach(function (n) {
+        if (n.label === 'Toutes') return;
+        box.appendChild(el('a', { href: 'portfolio.html#' + encodeURIComponent(n.label), text: n.label + ' (' + countFor(n.label) + ')' }));
+      });
+    });
+    document.querySelectorAll('[data-total]').forEach(function (n) { n.textContent = VIDEOS.length; });
   }
 
   /* ---------- Fenêtre vidéo plein écran ---------- */
@@ -163,7 +178,8 @@
     if (!modal) return;
     lastFocus = trigger || document.activeElement;
     modalTitle.textContent = v.brand;
-    modalHook.textContent = '« ' + v.hook + ' »';
+    modalHook.textContent = hookText(v);
+    modal.classList.toggle('modal--landscape', !!v.landscape);
     modalVideo.src = 'assets/videos/' + v.id + '.full.mp4';
     modalVideo.poster = 'assets/posters/' + v.id + '.jpg';
     modal.hidden = false;
@@ -225,13 +241,15 @@
     });
   }
 
-  /* ---------- Vidéo du haut de page ---------- */
-  function setupHero() {
-    var hero = document.querySelector('[data-hero-video]');
-    if (!hero) return;
-    var v = VIDEOS.filter(function (x) { return x.id === hero.dataset.heroVideo; })[0];
-    if (reduceMotion) hero.querySelector('video').removeAttribute('autoplay');
-    if (v) hero.addEventListener('click', function () { openModal(v, hero); });
+  /* ---------- Tout élément data-play="id" ouvre la vidéo ---------- */
+  function setupPlayButtons() {
+    document.querySelectorAll('[data-play]').forEach(function (b) {
+      var v = findVideo(b.dataset.play);
+      if (!v) return;
+      var vid = b.querySelector('video');
+      if (vid && reduceMotion) { vid.removeAttribute('autoplay'); vid.pause(); }
+      b.addEventListener('click', function () { openModal(v, b); });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -239,7 +257,8 @@
     document.querySelectorAll('[data-portfolio]').forEach(setupPortfolio);
     setupCounters();
     setupMenu();
-    setupHero();
+    setupPlayButtons();
+    setupSectorLinks();
     var y = document.querySelector('[data-year]');
     if (y) y.textContent = new Date().getFullYear();
   });
