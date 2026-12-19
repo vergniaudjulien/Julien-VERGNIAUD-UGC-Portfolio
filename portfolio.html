@@ -27,9 +27,10 @@
       <a href="index.html#resultats">Résultats</a>
       <a href="portfolio.html" aria-current="page">Portfolio</a>
       <a href="index.html#avis">Avis</a>
-      <a class="btn btn--accent nav__cta" href="mailto:julienve.ugc@gmail.com">Envoyer un brief →</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn--accent nav__cta" href="contact.html">Envoyer un brief →</a>
     </nav>
-    <a class="btn btn--accent btn--sm header__cta" href="mailto:julienve.ugc@gmail.com">Envoyer un brief →</a>
+    <a class="btn btn--accent btn--sm header__cta" href="contact.html">Envoyer un brief →</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -41,28 +42,31 @@
     <div class="wrap page-hero__inner">
       <a class="back" href="index.html">← Retour à l'accueil</a>
       <h1>Le <span class="accent">portfolio</span></h1>
-      <p>Mes vidéos UGC pour Meta et TikTok, classées par secteur. Choisissez celui de votre client : chaque vidéo affiche sa marque et son <b>hook</b>. Cliquez pour l'écouter avec le son.</p>
+      <p>Mes vidéos UGC pour Meta et TikTok, rangées par secteur. Chaque vidéo affiche sa marque, son format et son <b>hook</b>. Cliquez pour l'écouter avec le son.</p>
+      <dl class="pf-facts">
+        <div><dt data-total>31</dt><dd>vidéos publiques</dd></div>
+        <div><dt data-sector-total>9</dt><dd>secteurs</dd></div>
+        <div><dt data-brand-total>20</dt><dd>marques à l'écran</dd></div>
+        <div><dt>+60</dt><dd>marques accompagnées</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="wrap pf" data-portfolio data-use-hash>
-    <div class="tabs" role="group" aria-label="Filtrer par secteur" data-niche-tabs></div>
-    <div class="pf__head">
+  <nav class="sectnav" aria-label="Secteurs">
+    <div class="wrap sectnav__inner" data-sectnav></div>
+  </nav>
+
+  <div class="wrap pf" data-sections></div>
+
+  <div class="wrap">
+    <div class="nda">
       <div>
-        <h2 data-niche-title>Tous les secteurs</h2>
-        <p data-niche-intro></p>
+        <div class="nda__t">Votre secteur n'est pas là ?</div>
+        <div class="nda__s">Une bonne partie de mes vidéos est sous confidentialité. Dites-moi votre secteur, je vous envoie les exemples qui collent à votre brief.</div>
       </div>
-      <div class="count-label" aria-live="polite" data-count-label></div>
+      <a class="btn btn--accent btn--sm" href="contact.html">Demander des exemples</a>
     </div>
-    <div class="vgrid" data-video-grid></div>
-    <div class="empty" data-empty hidden>
-      <div>
-        <div class="empty__t">Pas encore de vidéo publique dans ce secteur.</div>
-        <div class="empty__s">J'ai d'autres exemples sous confidentialité : écrivez-moi, je vous envoie ceux qui collent à votre brief.</div>
-      </div>
-      <a class="btn btn--accent btn--sm" href="mailto:julienve.ugc@gmail.com">Demander des exemples</a>
-    </div>
-  </section>
+  </div>
 
   <div class="wrap">
     <section class="cta cta--sm" aria-label="Contact">
@@ -71,7 +75,8 @@
         <h2>So, let's work.</h2>
       </div>
       <div class="cta__r">
-        <a class="btn btn--light" href="mailto:julienve.ugc@gmail.com">julienve.ugc@gmail.com</a>
+        <a class="btn btn--light" href="contact.html">Envoyer un brief →</a>
+        <a href="mailto:julienve.ugc@gmail.com">julienve.ugc@gmail.com</a>
         <a href="https://www.linkedin.com/in/julien-vergniaud-3b282b43b/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </section>
@@ -92,7 +97,7 @@
     <p class="modal__hook" data-modal-hook></p>
     <p class="modal__note">Son activé : écoute le hook et le rythme du montage.</p>
     <div class="modal__btns">
-      <a class="btn btn--accent btn--sm" href="mailto:julienve.ugc@gmail.com">La même pour ma marque</a>
+      <a class="btn btn--accent btn--sm" href="contact.html">La même pour ma marque</a>
       <button class="btn btn--ghost btn--sm modal__close" type="button" data-close>Fermer ✕</button>
     </div>
   </div>

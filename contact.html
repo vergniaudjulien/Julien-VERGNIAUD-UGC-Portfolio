@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Julien Vergniaud, créateur UGC</title>
+  <meta name="description" content="Envoyez votre brief à Julien Vergniaud, créateur UGC à Paris : tournage UGC, scripts, gestion ads, tournage en 24h possible.">
+  <meta name="theme-color" content="#07060B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Julien Vergniaud · Créateur UGC">
+  <meta property="og:description" content="Des vidéos UGC qui captivent. Et qui convertissent. Vidéos UGC classées par secteur : assurance, tech, formation, mode, B2B…">
+  <meta property="og:image" content="assets/posters/maaf.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="index.html">JULIEN VERGNIAUD<span>.</span></a>
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#resultats">Résultats</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#avis">Avis</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn--accent nav__cta" href="contact.html">Envoyer un brief →</a>
+    </nav>
+    <a class="btn btn--accent btn--sm header__cta" href="contact.html">Envoyer un brief →</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap page-hero__inner">
+      <a class="back" href="index.html">← Retour à l'accueil</a>
+      <h1>Parlons de votre <span class="accent">projet</span>.</h1>
+      <p>Remplissez le brief en 2 minutes. Il m'arrive directement par e-mail et je vous réponds sous 24h, avec une proposition claire.</p>
+    </div>
+  </section>
+
+  <section class="wrap contact">
+    <div class="contact__form">
+      <form class="form" action="https://formsubmit.co/ajax/julienve.ugc@gmail.com" method="POST" data-contact-form novalidate>
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset class="form__group">
+          <legend>Vous</legend>
+          <div class="form__row">
+            <label class="field"><span>Nom et prénom *</span><input name="Nom" required autocomplete="name"></label>
+            <label class="field"><span>Entreprise ou agence *</span><input name="Entreprise" required autocomplete="organization"></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>E-mail pro *</span><input type="email" name="email" required autocomplete="email"></label>
+            <label class="field"><span>Vous êtes</span>
+              <select name="Type de client"><option>Une agence</option><option>Une marque</option><option>Autre</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend>Ce dont vous avez besoin</legend>
+          <div class="checks"><label class="check"><input type="checkbox" name="Services" value="Tournage UGC"><span>Tournage UGC</span></label><label class="check"><input type="checkbox" name="Services" value="Rédaction de script"><span>Rédaction de script</span></label><label class="check"><input type="checkbox" name="Services" value="Gestion ads"><span>Gestion ads</span></label><label class="check"><input type="checkbox" name="Services" value="Tournage express 24h"><span>Tournage express 24h</span></label></div>
+          <div class="form__row form__row--3">
+            <label class="field"><span>Nombre de vidéos</span>
+              <select name="Nombre de vidéos"><option>1</option><option>2 à 3</option><option>4 à 10</option><option>Plus de 10</option><option>Je ne sais pas encore</option></select>
+            </label>
+            <label class="field"><span>Budget</span>
+              <select name="Budget"><option>Moins de 500 €</option><option>500 à 1 500 €</option><option>1 500 à 5 000 €</option><option>Plus de 5 000 €</option><option>À définir</option></select>
+            </label>
+            <label class="field"><span>Pour quand ?</span>
+              <select name="Délai"><option>Urgent (24-48h)</option><option>Cette semaine</option><option>Ce mois-ci</option><option>Pas de date fixe</option></select>
+            </label>
+          </div>
+          <label class="field"><span>Votre brief *</span><textarea name="Message" rows="6" required placeholder="Produit, cible, plateformes (TikTok, Meta…), le message à faire passer, des exemples que vous aimez…"></textarea></label>
+          <label class="field"><span>Lien utile (site, produit, brief en ligne)</span><input type="url" name="Lien" placeholder="https://"></label>
+        </fieldset>
+
+        <div class="form__foot">
+          <button class="btn btn--accent" type="submit">Envoyer le brief →</button>
+          <p class="form__legal">Vos infos servent uniquement à répondre à votre demande.</p>
+        </div>
+        <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+
+      <div class="form-done" data-form-done tabindex="-1" hidden>
+        <div class="form-done__icon" aria-hidden="true">✓</div>
+        <h2>Brief bien reçu, merci !</h2>
+        <p>Je reviens vers vous sous 24h. En attendant, jetez un œil au portfolio.</p>
+        <a class="btn btn--ghost btn--sm" href="portfolio.html">Voir le portfolio →</a>
+      </div>
+    </div>
+
+    <aside class="contact__side">
+      <div class="side-card">
+        <h2>Ce qui se passe ensuite</h2>
+        <ol class="mini-steps">
+          <li><b>Sous 24h</b> je vous réponds avec des questions ou une proposition.</li>
+          <li><b>Script</b> validé avec vous avant de tourner.</li>
+          <li><b>Tournage</b> en 24 à 48h, puis montage prêt pour les ads.</li>
+        </ol>
+      </div>
+      <div class="side-card">
+        <h2>Vous préférez écrire ?</h2>
+        <a class="side-link" href="mailto:julienve.ugc@gmail.com">julienve.ugc@gmail.com</a>
+        <a class="side-link" href="https://www.linkedin.com/in/julien-vergniaud-3b282b43b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <p class="side-note">Basé à Paris, je tourne à Paris et en périphérie.</p>
+      </div>
+      <div class="side-card side-card--quote">
+        <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
+        <p>« Julien a été très réactif et agréable, les vidéos ont été livrées rapidement et correspondaient au brief. »</p>
+        <small><b>Laura</b> · Deezer</small>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span data-year>2026</span> Julien Vergniaud · Créateur UGC</span><span>Paris et périphérie</span>
+</footer>
+
+<script src="assets/js/videos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

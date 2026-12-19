@@ -24,3 +24,11 @@ Puis ouvre http://localhost:8000
 ## À compléter
 - Vrais chiffres de vues dans le haut de l'accueil (`index.html`, repère `TODO`)
 - Hook de la vidéo Livik (`assets/js/videos.js`)
+
+## Formulaire de contact (contact.html)
+
+Les briefs sont envoyés par FormSubmit vers julienve.ugc@gmail.com, sans compte ni serveur.
+**À faire une seule fois :** au tout premier envoi, FormSubmit envoie un e-mail « Confirm your email » à cette adresse.
+Clique sur le lien de confirmation : ensuite chaque brief arrive directement dans ta boîte mail
+(pense à vérifier les spams la première fois). « Répondre » répond directement au client.
+Pour changer l'adresse, modifie l'attribut `action` du formulaire dans contact.html.

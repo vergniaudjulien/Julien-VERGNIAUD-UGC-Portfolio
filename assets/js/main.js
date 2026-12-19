@@ -145,7 +145,7 @@
     document.querySelectorAll('[data-sector-links]').forEach(function (box) {
       NICHES.forEach(function (n) {
         if (n.label === 'Toutes') return;
-        box.appendChild(el('a', { href: 'portfolio.html#' + encodeURIComponent(n.label), text: n.label + ' (' + countFor(n.label) + ')' }));
+        box.appendChild(el('a', { href: 'portfolio.html#' + slug(n.label), text: n.label + ' (' + countFor(n.label) + ')' }));
       });
     });
     document.querySelectorAll('[data-total]').forEach(function (n) { n.textContent = VIDEOS.length; });
@@ -252,6 +252,124 @@
     });
   }
 
+  /* ---------- Portfolio rangé par secteur ---------- */
+  function slug(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'et').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function setupSections() {
+    var box = document.querySelector('[data-sections]');
+    var nav = document.querySelector('[data-sectnav]');
+    if (!box) return;
+    var sectors = NICHES.filter(function (n) { return n.label !== 'Toutes' && countFor(n.label) > 0; });
+    var links = [];
+    sectors.forEach(function (n, i) {
+      var vids = VIDEOS.filter(function (v) { return v.niche === n.label; });
+      var brands = vids.map(function (v) { return v.brand; }).filter(function (b, k, a) { return a.indexOf(b) === k; });
+      var id = slug(n.label);
+      var grid = el('div', { class: 'vgrid' }, vids.map(videoCard));
+      var sec = el('section', { class: 'sector', id: id, 'aria-labelledby': id + '-t' }, [
+        el('header', { class: 'sector__head' }, [
+          el('span', { class: 'sector__i', text: String(i + 1).padStart(2, '0') }),
+          el('div', { class: 'sector__txt' }, [
+            el('h2', { class: 'sector__t', id: id + '-t', text: n.label }),
+            el('p', { class: 'sector__intro', text: n.intro })
+          ]),
+          el('div', { class: 'sector__meta' }, [
+            el('span', { class: 'sector__n', text: plural(vids.length) }),
+            el('span', { class: 'sector__brands', text: brands.join(' · ') })
+          ])
+        ]),
+        grid
+      ]);
+      box.appendChild(sec);
+      if (nav) {
+        var a = el('a', { href: '#' + id }, [document.createTextNode(n.label + ' '), el('span', { text: String(vids.length) })]);
+        nav.appendChild(a);
+        links.push({ a: a, sec: sec });
+      }
+    });
+    var allBrands = VIDEOS.map(function (v) { return v.brand; }).filter(function (b, k, a) { return a.indexOf(b) === k && b.indexOf('Vidéo') !== 0; });
+    document.querySelectorAll('[data-sector-total]').forEach(function (x) { x.textContent = sectors.length; });
+    document.querySelectorAll('[data-brand-total]').forEach(function (x) { x.textContent = allBrands.length; });
+
+    // ancien lien du type portfolio.html#Mode
+    if (location.hash) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var target = document.getElementById(h) || document.getElementById(slug(h));
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 50);
+    }
+    // onglet actif pendant le défilement
+    if (nav && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (l) {
+            var on = l.sec === e.target;
+            l.a.classList.toggle('is-active', on);
+            if (on) {
+              l.a.setAttribute('aria-current', 'true');
+              var left = l.a.offsetLeft - nav.clientWidth / 2 + l.a.clientWidth / 2;
+              if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' });
+            } else l.a.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(function (l) { io.observe(l.sec); });
+    }
+  }
+
+  /* ---------- Formulaire de contact (envoi direct par e-mail) ---------- */
+  function setupContactForm() {
+    var form = document.querySelector('[data-contact-form]');
+    if (!form) return;
+    var status = form.querySelector('[data-form-status]');
+    var btn = form.querySelector('button[type="submit"]');
+    // pré-remplissage depuis un lien : contact.html?service=Tournage%20express%2024h
+    var params = new URLSearchParams(location.search);
+    var pre = params.get('service');
+    if (pre) form.querySelectorAll('input[name="Services"]').forEach(function (c) { if (c.value === pre) c.checked = true; });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var data = new FormData(form);
+      if (data.get('_honey')) return;
+      var services = data.getAll('Services');
+      data.delete('Services');
+      data.set('Services', services.length ? services.join(', ') : 'Non précisé');
+      data.set('_subject', 'Nouveau brief UGC : ' + (data.get('Entreprise') || data.get('Nom')));
+      data.set('_replyto', data.get('email'));
+      var payload = {};
+      data.forEach(function (v, k) { payload[k] = v; });
+
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+      status.className = 'form__status';
+      status.textContent = '';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.j.success) === 'false') throw new Error(res.j.message || 'Erreur');
+          form.reset();
+          form.hidden = true;
+          document.querySelector('[data-form-done]').hidden = false;
+          document.querySelector('[data-form-done]').focus();
+        })
+        .catch(function () {
+          status.className = 'form__status is-error';
+          status.innerHTML = '';
+          status.appendChild(document.createTextNode("Le message n'est pas parti. Écrivez-moi directement à "));
+          status.appendChild(el('a', { href: 'mailto:' + EMAIL, text: EMAIL }));
+          status.appendChild(document.createTextNode('.'));
+        })
+        .then(function () { btn.disabled = false; btn.textContent = 'Envoyer le brief →'; });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     buildModal();
     document.querySelectorAll('[data-portfolio]').forEach(setupPortfolio);
@@ -259,6 +377,8 @@
     setupMenu();
     setupPlayButtons();
     setupSectorLinks();
+    setupSections();
+    setupContactForm();
     var y = document.querySelector('[data-year]');
     if (y) y.textContent = new Date().getFullYear();
   });
