@@ -23,14 +23,13 @@
   <div class="wrap header__inner">
     <a class="logo" href="index.html">JULIEN VERGNIAUD<span>.</span></a>
     <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
       <a href="index.html#services">Services</a>
       <a href="index.html#resultats">Résultats</a>
-      <a href="portfolio.html" aria-current="page">Portfolio</a>
       <a href="index.html#avis">Avis</a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn--accent nav__cta" href="contact.html">Envoyer un brief →</a>
+      <a class="btn btn--accent nav__cta" href="contact.html">Me contacter</a>
     </nav>
-    <a class="btn btn--accent btn--sm header__cta" href="contact.html">Envoyer un brief →</a>
+    <a class="btn btn--accent btn--sm header__cta" href="contact.html">Me contacter</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -43,12 +42,40 @@
       <a class="back" href="index.html">← Retour à l'accueil</a>
       <h1>Le <span class="accent">portfolio</span></h1>
       <p>Mes vidéos UGC pour Meta et TikTok, rangées par secteur. Chaque vidéo affiche sa marque, son format et son <b>hook</b>. Cliquez pour l'écouter avec le son.</p>
-      <dl class="pf-facts">
-        <div><dt data-total>31</dt><dd>vidéos publiques</dd></div>
-        <div><dt data-sector-total>9</dt><dd>secteurs</dd></div>
-        <div><dt data-brand-total>20</dt><dd>marques à l'écran</dd></div>
-        <div><dt>+60</dt><dd>marques accompagnées</dd></div>
-      </dl>
+    </div>
+  </section>
+
+  <section class="pf-reviews" aria-labelledby="pf-avis-t">
+    <div class="wrap">
+      <div class="pf-reviews__head">
+        <h2 class="pf-reviews__t" id="pf-avis-t">Ce qu'en disent les marques</h2>
+        <div class="rating rating--sm"><span class="rating__n">5.0</span><span><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><small>Note moyenne</small></span></div>
+      </div>
+      <div class="rslider" data-slider>
+        <div class="rslider__track" data-slides tabindex="0" aria-label="Avis clients, utilisez les flèches pour défiler">
+          <figure class="rslide">
+            <div class="rslide__top"><img src="assets/logos/deezer.png" alt="Deezer" class="rslide__logo"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+            <blockquote>« Julien a été très réactif et agréable, les vidéos ont été livrées rapidement et correspondaient au brief. Je recommande ! »</blockquote>
+            <figcaption><span class="rslide__av">L</span><span><b>Laura</b><small>Deezer</small></span></figcaption>
+          </figure>
+          <figure class="rslide">
+            <div class="rslide__top"><span class="rslide__brand">Coucou</span><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+            <blockquote>« Du très très bon boulot. Une image soignée, sur le plan technique mais humain aussi. Bonne communication et efficacité. »</blockquote>
+            <figcaption><span class="rslide__av">M</span><span><b>Maxime</b><small>Coucou</small></span></figcaption>
+          </figure>
+          <figure class="rslide">
+            <div class="rslide__top"><span class="rslide__brand">Dolead</span><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+            <blockquote>« Merci à Julien pour son travail de qualité ! C'est une collaboration plus que validée de notre côté. »</blockquote>
+            <figcaption><span class="rslide__av">D</span><span><b>Dolead</b><small>EMEA</small></span></figcaption>
+          </figure>
+          <!-- Avis Youdji et MAAF : ajouter ici un <figure class="rslide"> sur le même modèle -->
+        </div>
+        <div class="rslider__ctrl">
+          <button class="rslider__btn" type="button" data-prev aria-label="Avis précédent"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="rslider__dots" data-dots></div>
+          <button class="rslider__btn" type="button" data-next aria-label="Avis suivant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -75,7 +102,7 @@
         <h2>So, let's work.</h2>
       </div>
       <div class="cta__r">
-        <a class="btn btn--light" href="contact.html">Envoyer un brief →</a>
+        <a class="btn btn--light" href="contact.html">Me contacter</a>
         <a href="mailto:julienve.ugc@gmail.com">julienve.ugc@gmail.com</a>
         <a href="https://www.linkedin.com/in/julien-vergniaud-3b282b43b/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>

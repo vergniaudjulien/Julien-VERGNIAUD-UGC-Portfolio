@@ -92,7 +92,9 @@
     var useHash = root.hasAttribute('data-use-hash');
     var featured = root.hasAttribute('data-featured');
 
-    var list = featured ? VIDEOS.filter(function (v) { return v.top; }) : VIDEOS;
+    var list = featured
+      ? (window.FEATURED || []).map(findVideo).filter(Boolean)
+      : VIDEOS;
     var cards = {};
     list.forEach(function (v) {
       var c = videoCard(v);
@@ -338,7 +340,7 @@
       var services = data.getAll('Services');
       data.delete('Services');
       data.set('Services', services.length ? services.join(', ') : 'Non précisé');
-      data.set('_subject', 'Nouveau brief UGC : ' + (data.get('Entreprise') || data.get('Nom')));
+      data.set('_subject', 'Nouvelle demande UGC : ' + (data.get('Entreprise') || data.get('Nom')));
       data.set('_replyto', data.get('email'));
       var payload = {};
       data.forEach(function (v, k) { payload[k] = v; });
@@ -366,11 +368,51 @@
           status.appendChild(el('a', { href: 'mailto:' + EMAIL, text: EMAIL }));
           status.appendChild(document.createTextNode('.'));
         })
-        .then(function () { btn.disabled = false; btn.textContent = 'Envoyer le brief →'; });
+        .then(function () { btn.disabled = false; btn.textContent = 'Envoyer le message'; });
+    });
+  }
+
+  /* ---------- Slider d'avis ---------- */
+  function setupSliders() {
+    document.querySelectorAll('[data-slider]').forEach(function (root) {
+      var track = root.querySelector('[data-slides]');
+      var slides = Array.prototype.slice.call(track.children);
+      var prev = root.querySelector('[data-prev]');
+      var next = root.querySelector('[data-next]');
+      var dotsBox = root.querySelector('[data-dots]');
+      var current = 0;
+      var dots = slides.map(function (s, i) {
+        var d = el('button', { type: 'button', class: 'dot', 'aria-label': 'Avis ' + (i + 1) + ' sur ' + slides.length });
+        d.addEventListener('click', function () { go(i); });
+        if (dotsBox) dotsBox.appendChild(d);
+        return d;
+      });
+      function go(i) {
+        i = (i + slides.length) % slides.length;
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      function sync() {
+        var x = track.scrollLeft, best = 0, d = Infinity;
+        slides.forEach(function (s, i) {
+          var dd = Math.abs(s.offsetLeft - track.offsetLeft - x);
+          if (dd < d) { d = dd; best = i; }
+        });
+        current = best;
+        dots.forEach(function (dt, i) { dt.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+      }
+      if (prev) prev.addEventListener('click', function () { go(current - 1); });
+      if (next) next.addEventListener('click', function () { go(current + 1); });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+      });
+      sync();
     });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    setupSliders();
     buildModal();
     document.querySelectorAll('[data-portfolio]').forEach(setupPortfolio);
     setupCounters();
