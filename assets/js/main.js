@@ -147,7 +147,7 @@
     document.querySelectorAll('[data-sector-links]').forEach(function (box) {
       NICHES.forEach(function (n) {
         if (n.label === 'Toutes') return;
-        box.appendChild(el('a', { href: 'portfolio.html#' + slug(n.label), text: n.label + ' (' + countFor(n.label) + ')' }));
+        box.appendChild(el('a', { href: 'portfolio.html#' + slug(n.label) }, [el('b', { text: n.label }), el('span', { text: String(countFor(n.label)) })]));
       });
     });
     document.querySelectorAll('[data-total]').forEach(function (n) { n.textContent = VIDEOS.length; });

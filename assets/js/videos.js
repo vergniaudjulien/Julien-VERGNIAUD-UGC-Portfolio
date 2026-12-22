@@ -46,7 +46,7 @@ window.VIDEOS = [
 ];
 
 /* Sélection de la page d'accueil (dans cet ordre) : décors variés. */
-window.FEATURED = ['yollty', 'ulys', 'emma', 'appyglass', 'hz54', 'ramassage', 'maaf', 'orange'];
+window.FEATURED = ['orange', 'maaf', 'ramassage', 'yollty', 'ulys', 'emma', 'appyglass', 'hz54'];
 
 /* Les secteurs, dans l'ordre des onglets. */
 window.NICHES = [
