@@ -24,7 +24,7 @@
 
   /* Vidéos qui ne sont pas dans la grille (ex. présentation en 16:9) */
   var EXTRA = {
-    presentation: { id: 'presentation', brand: 'Julien Vergniaud', angle: 'Présentation en 40 secondes', landscape: true }
+    presentation: { id: 'presentation', brand: 'Julien Vergniaud', angle: 'Présentation en 37 secondes', landscape: true }
   };
   function findVideo(id) {
     return VIDEOS.filter(function (x) { return x.id === id; })[0] || EXTRA[id];

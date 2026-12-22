@@ -15,7 +15,7 @@ window.VIDEOS = [
   { id: 'youdji',    brand: 'Youdji',      niche: 'B2B & Emploi',      format: 'Face caméra B2B', hook: 'Vous ne voyez pas les clients que vous perdez.' },
   { id: 'fastt',     brand: 'FASTT',       niche: 'B2B & Emploi',      format: 'Face caméra', hook: 'Écoute ça si tu fais de l\u2019intérim !' },
   { id: 'ulys',      brand: 'Ulys',        niche: 'Micro-trottoir',    format: 'Interview de passants', hook: 'Conducteur ou passager ?' },
-  { id: 'ulys2',     brand: 'Ulys',        niche: 'Micro-trottoir',    format: 'Question « tu préfères »', hook: 'Tu préfères faire 30 minutes de queue au péage ?' },
+  { id: 'ulys2',     brand: 'Ulys',        niche: 'Micro-trottoir',    format: 'Question « tu préfères »', hook: 'Devoir chanter pour que la voiture avance' },
   { id: 'appyglass', brand: 'Appy Glass',  niche: 'Auto & Mobilité',   format: 'Tourné en voiture', hook: 'Quand tu vois 300 € offerts pour un pare-brise' },
   { id: 'appyglass2',brand: 'Appy Glass',  niche: 'Auto & Mobilité',   format: 'Face caméra', hook: 'Pare-brise fissuré, assurance…' },
   { id: 'orange',    brand: 'Orange',      niche: 'Sport & Gaming',    format: 'Face caméra', hook: 'Tu payes 50 € pour ta box et t\u2019as même pas la Ligue 1' },
@@ -29,8 +29,8 @@ window.VIDEOS = [
   { id: 'hz54',      brand: '54HZ',        niche: 'Mode',              format: 'Unboxing',    hook: 'J\u2019ai enfin reçu mon colis 54HZ !', stat: '+20K vues organiques · Meilleure créa' },
   { id: 'atlas',     brand: 'Atlas for Men', niche: 'Mode',            format: 'GRWM',        hook: 'GRWM pour un week-end champêtre' },
   { id: 'livik',     brand: 'Livik',       niche: 'Mode',              format: 'Face caméra', angle: 'Mise en situation produit, en intérieur' },
-  { id: 'livik2',    brand: 'Livik',       niche: 'Mode',              format: 'Try-on',      angle: 'Essayage et présentation de la tenue' },
-  { id: 'livik3',    brand: 'Livik',       niche: 'Mode',              format: 'Try-on',      angle: 'Essayage, version tenue claire' },
+  { id: 'livik2',    brand: 'Livik',       niche: 'Mode',              format: 'Face caméra', angle: 'Présentation de la tenue face caméra' },
+  { id: 'livik3',    brand: 'Livik',       niche: 'Mode',              format: 'Face caméra', angle: 'Présentation face caméra, version tenue claire' },
   { id: 'formation1', brand: 'Formation',   niche: 'Formation',         format: 'Témoignage face caméra', angle: 'Témoignage face caméra pour une formation' },
   { id: 'formation2', brand: 'Formation',   niche: 'Formation',         format: 'Témoignage face caméra', angle: 'Témoignage face caméra, format court' },
   { id: 'beventup',  brand: 'Beventup',    niche: 'Tech & Apps',       format: 'Face caméra', angle: 'Présentation de l\u2019app, tournée en extérieur' },
@@ -50,15 +50,15 @@ window.FEATURED = ['yollty', 'ulys', 'emma', 'appyglass', 'hz54', 'ramassage', '
 
 /* Les secteurs, dans l'ordre des onglets. */
 window.NICHES = [
-  { label: 'Toutes',                 intro: 'Face caméra, trends, micro-trottoirs, tier lists, GRWM : tout ce que je tourne pour les marques.' },
-  { label: 'B2B & Emploi',           intro: 'Du B2B qui reste humain : outils pour commerçants, avis Google, intérim.' },
-  { label: 'Micro-trottoir',         intro: 'Je tends le micro aux passants : des vraies réactions, tournées dans la rue.' },
-  { label: 'Auto & Mobilité',        intro: 'Tournages en voiture : pare-brise, assurance, conduite.' },
-  { label: 'Sport & Gaming',         intro: 'Foot, box TV et jeux de société : des vidéos qui parlent aux passionnés.' },
-  { label: 'Lifestyle & Engagement', intro: 'Concepts décalés, causes locales et tournages en famille.' },
-  { label: 'Assurance & Santé',      intro: 'Des sujets sérieux expliqués simplement, avec un ton qui rassure : assurance habitation, santé mentale, logement.' },
-  { label: 'Mode',                   intro: 'Tenues et accessoires portés au quotidien : unboxing, try-on, GRWM.' },
-  { label: 'Formation',              intro: 'Témoignages face caméra pour des formations : sincères, simples, crédibles.' },
-  { label: 'Tech & Apps',            intro: 'Apps et produits tech montrés en situation : tier list, POV, réponse à un commentaire.' },
-  { label: 'Banque & Finance',       intro: 'Banque et carte étudiante, expliquées avec les mots des jeunes actifs.' }
+  { label: 'Toutes',                 intro: 'Toutes mes vidéos, classées par secteur. Cliquez sur une vidéo pour la regarder avec le son.' },
+  { label: 'Assurance & Santé',      intro: 'Assurance habitation, santé mentale, logement : des sujets sérieux, expliqués simplement et sur un ton qui rassure.' },
+  { label: 'B2B & Emploi',           intro: 'Outils pour commerçants, avis Google, intérim : du B2B qui garde un ton humain et concret.' },
+  { label: 'Micro-trottoir',         intro: 'Micro en main, je pars dans la rue recueillir les vraies réactions des passants.' },
+  { label: 'Auto & Mobilité',        intro: 'Des vidéos tournées en voiture, en situation réelle : pare-brise, assurance auto, conduite.' },
+  { label: 'Sport & Gaming',         intro: 'Football, box TV, jeux de société : des vidéos qui parlent directement aux passionnés.' },
+  { label: 'Lifestyle & Engagement', intro: 'Concepts originaux, causes locales et tournages en famille.' },
+  { label: 'Mode',                   intro: 'Vêtements et accessoires présentés au quotidien : unboxing, face caméra, GRWM.' },
+  { label: 'Formation',              intro: 'Témoignages face caméra pour des organismes de formation : sincères et crédibles.' },
+  { label: 'Tech & Apps',            intro: 'Applications et produits tech montrés en situation : tier list, POV, réponse à un commentaire.' },
+  { label: 'Banque & Finance',       intro: 'Banque en ligne et carte étudiante, expliquées avec les mots des jeunes actifs.' }
 ];
